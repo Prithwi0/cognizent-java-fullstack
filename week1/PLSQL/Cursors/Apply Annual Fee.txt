@@ -1,0 +1,47 @@
+DECLARE
+
+CURSOR c_accounts IS
+
+SELECT AccountID,
+
+Balance
+
+FROM Accounts;
+
+v_id NUMBER;
+v_balance NUMBER;
+
+v_fee NUMBER := 500;
+
+BEGIN
+
+OPEN c_accounts;
+
+LOOP
+
+FETCH c_accounts
+
+INTO
+
+v_id,
+
+v_balance;
+
+EXIT WHEN c_accounts%NOTFOUND;
+
+UPDATE Accounts
+
+SET Balance=
+
+Balance-v_fee
+
+WHERE AccountID=v_id;
+
+END LOOP;
+
+CLOSE c_accounts;
+
+COMMIT;
+
+END;
+/

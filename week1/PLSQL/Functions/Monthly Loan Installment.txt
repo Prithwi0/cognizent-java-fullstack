@@ -1,0 +1,65 @@
+CREATE OR REPLACE FUNCTION
+
+CalculateMonthlyInstallment(
+
+p_loan NUMBER,
+
+p_rate NUMBER,
+
+p_years NUMBER
+
+)
+
+RETURN NUMBER
+
+IS
+
+r NUMBER;
+
+n NUMBER;
+
+emi NUMBER;
+
+BEGIN
+
+r := p_rate/12/100;
+
+n := p_years*12;
+
+emi :=
+
+(
+
+p_loan*r*
+
+POWER(
+
+1+r,
+
+n
+
+)
+
+)
+
+/
+
+(
+
+POWER(
+
+1+r,
+
+n
+
+)
+
+-1
+
+);
+
+RETURN emi;
+
+END;
+
+/

@@ -1,0 +1,9 @@
+public class StripeGateway {
+
+    public void chargeAmount() {
+
+        System.out.println("Payment done using Stripe");
+
+    }
+
+}

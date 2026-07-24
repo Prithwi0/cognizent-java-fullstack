@@ -1,0 +1,37 @@
+import java.util.Arrays;
+
+public class Main {
+
+    public static void main(
+            String[] args) {
+
+        Product arr[] = {
+
+                new Product(
+                        1,
+                        "Apple"),
+
+                new Product(
+                        2,
+                        "Banana"),
+
+                new Product(
+                        3,
+                        "Orange")
+
+        };
+
+
+        int idx = Search.linearSearch(
+
+                arr,
+
+                "Banana"
+
+        );
+
+        System.out.println(idx);
+
+    }
+
+}

@@ -1,0 +1,17 @@
+{
+  "name": "cohort-app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "react-scripts test --env=jsdom"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-scripts": "^5.0.1"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^14.0.0",
+    "@testing-library/jest-dom": "^6.0.0"
+  }
+}

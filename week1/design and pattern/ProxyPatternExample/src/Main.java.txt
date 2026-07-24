@@ -1,0 +1,21 @@
+public class Main {
+
+    public static void main(String[] args) {
+
+        Image image =
+
+                new ProxyImage(
+                        "photo.jpg");
+
+        System.out.println(
+                "Image created");
+
+        image.display();
+
+        System.out.println();
+
+        image.display();
+
+    }
+
+}

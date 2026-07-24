@@ -1,0 +1,10 @@
+:root { --bg: #f7fafc; --card:#fff; --text:#0f172a; --accent:#2563eb; }
+body { margin:0; font-family: Arial, sans-serif; background: var(--bg); color:var(--text); }
+.app { max-width:920px; margin:28px auto; padding:18px; }
+.controls { margin:12px 0; }
+.employees { display:grid; grid-template-columns: repeat(auto-fill,minmax(260px,1fr)); gap:12px; }
+.employee-card { background:var(--card); padding:14px; border-radius:10px; box-shadow:0 8px 20px rgba(2,6,23,0.06); }
+.employee-card.dark { background:#0f172a; color:#fff }
+.btn { padding:8px 12px; border-radius:8px; border:none; cursor:pointer }
+.btn.light { background:var(--accent); color:#fff }
+.btn.dark { background:#10b981; color:#062018 }

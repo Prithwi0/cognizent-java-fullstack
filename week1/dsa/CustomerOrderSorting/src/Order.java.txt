@@ -1,0 +1,23 @@
+public class Order {
+
+    int orderId;
+
+    String customer;
+
+    double totalPrice;
+
+    Order(int id,
+
+          String customer,
+
+          double totalPrice){
+
+        this.orderId=id;
+
+        this.customer=customer;
+
+        this.totalPrice=totalPrice;
+
+    }
+
+}

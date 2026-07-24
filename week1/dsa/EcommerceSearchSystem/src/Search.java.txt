@@ -1,0 +1,62 @@
+public class Search {
+
+    static int linearSearch(
+            Product[] arr,
+            String target){
+
+        for(int i=0;i<arr.length;i++){
+
+            if(arr[i].name
+                    .equals(target))
+
+                return i;
+
+        }
+
+        return -1;
+
+    }
+
+
+    static int binarySearch(
+
+            Product[] arr,
+
+            String target){
+
+        int low=0;
+
+        int high=arr.length-1;
+
+        while(low<=high){
+
+            int mid=
+
+                    (low+high)/2;
+
+            int cmp=
+
+                    arr[mid]
+                    .name
+                    .compareTo(
+                            target);
+
+            if(cmp==0)
+
+                return mid;
+
+            else if(cmp<0)
+
+                low=mid+1;
+
+            else
+
+                high=mid-1;
+
+        }
+
+        return -1;
+
+    }
+
+}

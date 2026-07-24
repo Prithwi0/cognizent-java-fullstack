@@ -1,0 +1,47 @@
+import java.util.HashMap;
+
+public class Inventory {
+
+    HashMap<Integer,Product> products
+            = new HashMap<>();
+
+
+    void addProduct(Product p){
+
+        products.put(
+                p.productId,
+                p);
+
+    }
+
+    void updateProduct(
+            int id,
+            int quantity){
+
+        if(products.containsKey(id)){
+
+            products.get(id)
+                    .quantity = quantity;
+
+        }
+
+    }
+
+    void deleteProduct(int id){
+
+        products.remove(id);
+
+    }
+
+    void display(){
+
+        for(Product p :
+                products.values()){
+
+            System.out.println(p);
+
+        }
+
+    }
+
+}

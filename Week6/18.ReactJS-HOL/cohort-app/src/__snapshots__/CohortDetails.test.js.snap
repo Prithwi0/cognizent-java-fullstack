@@ -1,0 +1,17 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Cohort Details Component matches snapshot 1`] = `
+<DocumentFragment>
+  <div>
+    <h3>
+      COH001
+    </h3>
+    <p>
+      React Batch 1
+    </p>
+    <p>
+      ongoing
+    </p>
+  </div>
+</DocumentFragment>
+`;

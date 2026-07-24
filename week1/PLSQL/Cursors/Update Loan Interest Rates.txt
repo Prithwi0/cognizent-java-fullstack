@@ -1,0 +1,45 @@
+DECLARE
+
+CURSOR c_loans IS
+
+SELECT LoanID,
+
+InterestRate
+
+FROM Loans;
+
+v_id NUMBER;
+v_rate NUMBER;
+
+BEGIN
+
+OPEN c_loans;
+
+LOOP
+
+FETCH c_loans
+
+INTO
+
+v_id,
+
+v_rate;
+
+EXIT WHEN c_loans%NOTFOUND;
+
+UPDATE Loans
+
+SET InterestRate=
+
+InterestRate-0.5
+
+WHERE LoanID=v_id;
+
+END LOOP;
+
+CLOSE c_loans;
+
+COMMIT;
+
+END;
+/

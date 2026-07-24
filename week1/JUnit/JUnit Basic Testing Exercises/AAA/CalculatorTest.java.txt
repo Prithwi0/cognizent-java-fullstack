@@ -1,0 +1,58 @@
+import org.junit.*;
+
+import static org.junit.Assert.*;
+
+public class CalculatorTest {
+
+    Calculator calculator;
+
+    @Before
+    public void setup() {
+
+        calculator =
+
+                new Calculator();
+
+    }
+
+    @Test
+    public void testAdd() {
+
+        // Arrange
+
+        int a = 10;
+
+        int b = 20;
+
+        // Act
+
+        int result =
+
+                calculator.add(
+
+                        a,
+
+                        b
+
+                );
+
+        // Assert
+
+        assertEquals(
+
+                30,
+
+                result
+
+        );
+
+    }
+
+    @After
+    public void tearDown() {
+
+        calculator = null;
+
+    }
+
+}

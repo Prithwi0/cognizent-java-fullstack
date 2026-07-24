@@ -1,0 +1,60 @@
+public class Computer {
+
+    private String cpu;
+    private int ram;
+    private int storage;
+
+    private Computer(Builder builder){
+
+        cpu = builder.cpu;
+        ram = builder.ram;
+        storage = builder.storage;
+
+    }
+
+    static class Builder{
+
+        String cpu;
+        int ram;
+        int storage;
+
+        Builder setCPU(String cpu){
+
+            this.cpu = cpu;
+
+            return this;
+        }
+
+        Builder setRAM(int ram){
+
+            this.ram = ram;
+
+            return this;
+        }
+
+        Builder setStorage(int storage){
+
+            this.storage = storage;
+
+            return this;
+        }
+
+        Computer build(){
+
+            return new Computer(this);
+
+        }
+
+    }
+
+    void display(){
+
+        System.out.println(cpu);
+
+        System.out.println(ram);
+
+        System.out.println(storage);
+
+    }
+
+}

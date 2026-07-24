@@ -1,0 +1,41 @@
+CREATE TABLE AuditLog(
+
+AuditID NUMBER GENERATED ALWAYS AS IDENTITY,
+
+TransactionID NUMBER,
+
+ActionDate DATE
+
+);
+
+CREATE OR REPLACE TRIGGER
+
+LogTransaction
+
+AFTER INSERT
+
+ON Transactions
+
+FOR EACH ROW
+
+BEGIN
+
+INSERT INTO AuditLog(
+
+TransactionID,
+
+ActionDate
+
+)
+
+VALUES(
+
+:NEW.TransactionID,
+
+SYSDATE
+
+);
+
+END;
+
+/

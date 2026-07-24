@@ -1,0 +1,121 @@
+CREATE OR REPLACE PACKAGE
+
+AccountOperations
+
+IS
+
+PROCEDURE OpenAccount(
+
+p_id NUMBER,
+
+p_customer NUMBER,
+
+p_balance NUMBER
+
+);
+
+PROCEDURE CloseAccount(
+
+p_id NUMBER
+
+);
+
+FUNCTION TotalBalance(
+
+p_customer NUMBER
+
+)
+
+RETURN NUMBER;
+
+END;
+/
+
+
+
+CREATE OR REPLACE PACKAGE BODY
+
+AccountOperations
+
+IS
+
+PROCEDURE OpenAccount(
+
+p_id NUMBER,
+
+p_customer NUMBER,
+
+p_balance NUMBER
+
+)
+
+IS
+
+BEGIN
+
+INSERT INTO Accounts(
+
+AccountID,
+
+CustomerID,
+
+Balance
+
+)
+
+VALUES(
+
+p_id,
+
+p_customer,
+
+p_balance
+
+);
+
+END;
+
+PROCEDURE CloseAccount(
+
+p_id NUMBER
+
+)
+
+IS
+
+BEGIN
+
+DELETE FROM Accounts
+
+WHERE AccountID=p_id;
+
+END;
+
+FUNCTION TotalBalance(
+
+p_customer NUMBER
+
+)
+
+RETURN NUMBER
+
+IS
+
+v_total NUMBER;
+
+BEGIN
+
+SELECT SUM(Balance)
+
+INTO v_total
+
+FROM Accounts
+
+WHERE CustomerID=p_customer;
+
+RETURN v_total;
+
+END;
+
+END;
+/

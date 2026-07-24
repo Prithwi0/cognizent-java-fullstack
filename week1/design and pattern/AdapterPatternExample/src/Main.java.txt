@@ -1,0 +1,19 @@
+public class Main {
+
+    public static void main(String[] args) {
+
+        PaymentProcessor p1 =
+                new PayPalAdapter(
+                        new PayPalGateway());
+
+        PaymentProcessor p2 =
+                new StripeAdapter(
+                        new StripeGateway());
+
+        p1.processPayment();
+
+        p2.processPayment();
+
+    }
+
+}

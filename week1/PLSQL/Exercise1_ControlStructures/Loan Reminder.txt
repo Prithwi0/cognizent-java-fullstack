@@ -1,0 +1,40 @@
+BEGIN
+
+FOR rec IN
+
+(
+
+SELECT CustomerID,
+
+EndDate
+
+FROM Loans
+
+WHERE EndDate
+
+BETWEEN
+
+SYSDATE
+
+AND
+
+SYSDATE+30
+
+)
+
+LOOP
+
+DBMS_OUTPUT.PUT_LINE(
+
+'Reminder sent to Customer '
+
+||
+
+rec.CustomerID
+
+);
+
+END LOOP;
+
+END;
+/

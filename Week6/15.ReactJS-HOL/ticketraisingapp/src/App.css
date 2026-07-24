@@ -1,0 +1,5 @@
+body { font-family: Arial, sans-serif; background:#f6f9fb }
+.app { max-width:720px; margin:40px auto; padding:18px }
+.form { display:flex; flex-direction:column; gap:10px }
+input, textarea { padding:8px; border-radius:6px; border:1px solid #d1d5db }
+button { padding:10px 14px; border-radius:8px; background:#2563eb; color:#fff; border:none; cursor:pointer }

@@ -1,0 +1,104 @@
+public class TaskLinkedList {
+
+    Task head;
+
+    void add(Task task) {
+
+        if(head == null) {
+
+            head = task;
+            return;
+
+        }
+
+        Task temp = head;
+
+        while(temp.next != null) {
+
+            temp = temp.next;
+
+        }
+
+        temp.next = task;
+
+    }
+
+    void search(int id) {
+
+        Task temp = head;
+
+        while(temp != null) {
+
+            if(temp.taskId == id) {
+
+                System.out.println(
+
+                        temp.taskId + " "
+                        + temp.taskName + " "
+                        + temp.status
+
+                );
+
+                return;
+
+            }
+
+            temp = temp.next;
+
+        }
+
+        System.out.println("Task Not Found");
+
+    }
+
+    void traverse() {
+
+        Task temp = head;
+
+        while(temp != null) {
+
+            System.out.println(
+
+                    temp.taskId + " "
+                    + temp.taskName + " "
+                    + temp.status
+
+            );
+
+            temp = temp.next;
+
+        }
+
+    }
+
+    void delete(int id) {
+
+        if(head == null)
+            return;
+
+        if(head.taskId == id) {
+
+            head = head.next;
+
+            return;
+
+        }
+
+        Task temp = head;
+
+        while(temp.next != null &&
+                temp.next.taskId != id) {
+
+            temp = temp.next;
+
+        }
+
+        if(temp.next != null) {
+
+            temp.next = temp.next.next;
+
+        }
+
+    }
+
+}

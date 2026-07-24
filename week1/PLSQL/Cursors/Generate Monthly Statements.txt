@@ -1,0 +1,87 @@
+DECLARE
+
+CURSOR c_transactions IS
+
+SELECT TransactionID,
+       AccountID,
+       Amount,
+       TransactionType
+
+FROM Transactions
+
+WHERE EXTRACT(MONTH FROM TransactionDate)
+
+=
+
+EXTRACT(MONTH FROM SYSDATE)
+
+AND
+
+EXTRACT(YEAR FROM TransactionDate)
+
+=
+
+EXTRACT(YEAR FROM SYSDATE);
+
+v_id NUMBER;
+v_acc NUMBER;
+v_amt NUMBER;
+v_type VARCHAR2(20);
+
+BEGIN
+
+OPEN c_transactions;
+
+LOOP
+
+FETCH c_transactions
+
+INTO
+
+v_id,
+v_acc,
+v_amt,
+v_type;
+
+EXIT WHEN c_transactions%NOTFOUND;
+
+DBMS_OUTPUT.PUT_LINE(
+
+'Transaction ID : '
+
+||
+
+v_id
+
+||
+
+' Account : '
+
+||
+
+v_acc
+
+||
+
+' Amount : '
+
+||
+
+v_amt
+
+||
+
+' Type : '
+
+||
+
+v_type
+
+);
+
+END LOOP;
+
+CLOSE c_transactions;
+
+END;
+/

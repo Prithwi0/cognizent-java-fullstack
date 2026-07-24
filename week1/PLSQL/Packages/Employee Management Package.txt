@@ -1,0 +1,103 @@
+CREATE OR REPLACE PACKAGE
+
+EmployeeManagement
+
+IS
+
+PROCEDURE HireEmployee(
+
+p_id NUMBER,
+
+p_name VARCHAR2,
+
+p_salary NUMBER
+
+);
+
+FUNCTION AnnualSalary(
+
+p_id NUMBER
+
+)
+
+RETURN NUMBER;
+
+END;
+/
+
+
+
+
+
+CREATE OR REPLACE PACKAGE BODY
+
+EmployeeManagement
+
+IS
+
+PROCEDURE HireEmployee(
+
+p_id NUMBER,
+
+p_name VARCHAR2,
+
+p_salary NUMBER
+
+)
+
+IS
+
+BEGIN
+
+INSERT INTO Employees(
+
+EmployeeID,
+
+Name,
+
+Salary
+
+)
+
+VALUES(
+
+p_id,
+
+p_name,
+
+p_salary
+
+);
+
+END;
+
+FUNCTION AnnualSalary(
+
+p_id NUMBER
+
+)
+
+RETURN NUMBER
+
+IS
+
+v_salary NUMBER;
+
+BEGIN
+
+SELECT Salary
+
+INTO v_salary
+
+FROM Employees
+
+WHERE EmployeeID=p_id;
+
+RETURN
+
+v_salary*12;
+
+END;
+
+END;
+/

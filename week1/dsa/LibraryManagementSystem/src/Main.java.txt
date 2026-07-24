@@ -1,0 +1,63 @@
+public class Main {
+
+    public static void main(String[] args) {
+
+        Book books[] = {
+
+                new Book(
+                        1,
+                        "C Programming",
+                        "Dennis"),
+
+                new Book(
+                        2,
+                        "Data Structures",
+                        "Mark"),
+
+                new Book(
+                        3,
+                        "Java",
+                        "James")
+
+        };
+
+        int index =
+
+                Search.linearSearch(
+
+                        books,
+
+                        "Java"
+
+                );
+
+        System.out.println(
+
+                "Linear Search : "
+
+                        + index
+
+        );
+
+
+        int index2 =
+
+                Search.binarySearch(
+
+                        books,
+
+                        "Java"
+
+                );
+
+        System.out.println(
+
+                "Binary Search : "
+
+                        + index2
+
+        );
+
+    }
+
+}

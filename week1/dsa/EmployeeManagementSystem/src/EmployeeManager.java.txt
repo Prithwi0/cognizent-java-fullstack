@@ -1,0 +1,90 @@
+public class EmployeeManager {
+
+    Employee employees[] =
+            new Employee[10];
+
+    int count = 0;
+
+    void add(Employee e){
+
+        employees[count++] = e;
+
+    }
+
+    void search(int id){
+
+        for(int i=0;i<count;i++){
+
+            if(employees[i].employeeId
+                    == id){
+
+                System.out.println(
+
+                        employees[i].employeeId
+                        +" "
+                        +employees[i].name
+                        +" "
+                        +employees[i].position
+                        +" "
+                        +employees[i].salary
+
+                );
+
+                return;
+
+            }
+
+        }
+
+        System.out.println(
+                "Employee Not Found");
+
+    }
+
+    void traverse(){
+
+        for(int i=0;i<count;i++){
+
+            System.out.println(
+
+                    employees[i].employeeId
+                    +" "
+                    +employees[i].name
+                    +" "
+                    +employees[i].position
+                    +" "
+                    +employees[i].salary
+
+            );
+
+        }
+
+    }
+
+    void delete(int id){
+
+        for(int i=0;i<count;i++){
+
+            if(employees[i].employeeId
+                    == id){
+
+                for(int j=i;
+                    j<count-1;
+                    j++){
+
+                    employees[j] =
+                            employees[j+1];
+
+                }
+
+                count--;
+
+                return;
+
+            }
+
+        }
+
+    }
+
+}
