@@ -1,0 +1,15 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    name: eureka-discovery-server
+  security:
+    jwt:
+      secret: your-secret-key-change-this-in-production-to-a-strong-key
+      expiration: 3600000
+
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false
